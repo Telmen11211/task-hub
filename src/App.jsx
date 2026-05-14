@@ -8,29 +8,27 @@ import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
-    <AppProvider>
-      {/* 
-        🔥 ЭНД ҮНДСЭН ГАДНА ТАЛЫН ДИВ-Д БҮТЭН ХАРАГДАЦЫН ӨНГӨ ИЛҮҮЛЭВ
-        bg-slate-50 dark:bg-slate-900: Light үед цайвар, Dark үед гүн хөх өнгөтэй болно.
-        text-slate-900 dark:text-slate-100: Текстийн өнгийг мөн адил систем дагаж солигддог болгов.
-      */}
-      <div className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
-        <Router>
+    <Router> {/* Router-ийг хамгийн гадна талд гаргавал context-д илүү тустай */}
+      <AppProvider>
+        <div className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
           {/* Дээд талын навигацийн цэс */}
           <NavBar /> 
           
           {/* Үндсэн контент байрлах хэсэг */}
-          <main className="max-w-4xl mx-auto px-4 py-6 md:py-10 min-h-[calc(100vh-64px)]">
+          <main className="max-w-4xl mx-auto px-4 py-6 md:py-10">
             <Routes>
+              {/* Эхлэх үед шууд tasks руу шилжүүлнэ */}
               <Route path="/" element={<Navigate to="/tasks" replace />} />
               <Route path="/tasks" element={<Tasks />} />
               <Route path="/notes" element={<Notes />} />
               <Route path="/about" element={<About />} />
+              
+              {/* Таны асууж байсан NotFound хуудас энд ажиллана */}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-        </Router>
-      </div>
-    </AppProvider>
+        </div>
+      </AppProvider>
+    </Router>
   );
 }
